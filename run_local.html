@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Mikummy - Panel de Desarrollo Local</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .btn-success {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: 600;
+        }
+        .btn-warning {
+            background: linear-gradient(45deg, #ffc107, #fd7e14);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: 600;
+        }
+        .btn-info {
+            background: linear-gradient(45deg, #17a2b8, #007bff);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: 600;
+        }
+        .status-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .status-online {
+            background: #28a745;
+            color: white;
+        }
+        .status-offline {
+            background: #dc3545;
+            color: white;
+        }
+        .icon-large {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .title-gradient {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title-gradient display-4">🚀 Mikummy - Panel de Desarrollo Local</h1>
+        
+        <div class="row g-4">
+            <!-- Aplicación Principal -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 position-relative">
+                    <span class="status-badge status-online">
+                        <i class="fas fa-circle"></i> Online
+                    </span>
+                    <div class="card-body text-center">
+                        <i class="fas fa-home icon-large text-primary"></i>
+                        <h5 class="card-title">Aplicación Principal</h5>
+                        <p class="card-text">Accede a la aplicación principal de Mikummy</p>
+                        <a href="http://localhost/mikummy1_1/" target="_blank" class="btn btn-primary w-100">
+                            <i class="fas fa-external-link-alt"></i> Abrir Aplicación
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de Administración -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-cogs icon-large text-success"></i>
+                        <h5 class="card-title">Panel de Administración</h5>
+                        <p class="card-text">Accede al dashboard administrativo</p>
+                        <a href="http://localhost/mikummy1_1/dashboard/" target="_blank" class="btn btn-success w-100">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Herramientas de Diagnóstico -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-stethoscope icon-large text-warning"></i>
+                        <h5 class="card-title">Diagnóstico de Cuenta</h5>
+                        <p class="card-text">Diagnostica problemas de eliminación de cuenta</p>
+                        <a href="http://localhost/mikummy1_1/test_delete_account.php" target="_blank" class="btn btn-warning w-100">
+                            <i class="fas fa-search"></i> Diagnosticar
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crear Tablas -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-database icon-large text-info"></i>
+                        <h5 class="card-title">Crear Tablas</h5>
+                        <p class="card-text">Crea tablas faltantes en la base de datos</p>
+                        <a href="http://localhost/mikummy1_1/create_missing_tables.php" target="_blank" class="btn btn-info w-100">
+                            <i class="fas fa-plus-circle"></i> Crear Tablas
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diagnóstico Videollamadas -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-video icon-large text-success"></i>
+                        <h5 class="card-title">Test Videollamadas</h5>
+                        <p class="card-text">Diagnostica problemas con veterinarios y videollamadas</p>
+                        <a href="http://localhost/mikummy1_1/test_videocall_functionality.php" target="_blank" class="btn btn-success w-100">
+                            <i class="fas fa-video"></i> Test Videollamadas
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Corregir Membresías -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-wrench icon-large text-warning"></i>
+                        <h5 class="card-title">Corregir Membresías</h5>
+                        <p class="card-text">Soluciona problemas con tablas de membresías</p>
+                        <a href="http://localhost/mikummy1_1/fix_membership_tables.php" target="_blank" class="btn btn-warning w-100">
+                            <i class="fas fa-tools"></i> Corregir Membresías
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- phpMyAdmin -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-database icon-large text-secondary"></i>
+                        <h5 class="card-title">phpMyAdmin</h5>
+                        <p class="card-text">Administra la base de datos directamente</p>
+                        <a href="http://localhost/phpmyadmin/" target="_blank" class="btn btn-secondary w-100">
+                            <i class="fas fa-database"></i> phpMyAdmin
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- XAMPP Control -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-server icon-large text-dark"></i>
+                        <h5 class="card-title">XAMPP Control</h5>
+                        <p class="card-text">Controla los servicios de XAMPP</p>
+                        <button onclick="openXAMPP()" class="btn btn-dark w-100">
+                            <i class="fas fa-play-circle"></i> XAMPP Control
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estado del Sistema -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-info-circle"></i> Estado del Sistema</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <i class="fas fa-server fa-2x text-success mb-2"></i>
+                                    <h6>Apache</h6>
+                                    <span class="badge bg-success">Ejecutándose</span>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <i class="fas fa-database fa-2x text-success mb-2"></i>
+                                    <h6>MySQL</h6>
+                                    <span class="badge bg-success">Ejecutándose</span>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <i class="fab fa-php fa-2x text-primary mb-2"></i>
+                                    <h6>PHP</h6>
+                                    <span class="badge bg-primary">Activo</span>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <i class="fas fa-folder fa-2x text-info mb-2"></i>
+                                    <h6>Proyecto</h6>
+                                    <span class="badge bg-info">Disponible</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- URLs Rápidas -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-link"></i> URLs Rápidas</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <strong>Aplicación:</strong><br>
+                                <code>http://localhost/mikummy1_1/</code>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Dashboard:</strong><br>
+                                <code>http://localhost/mikummy1_1/dashboard/</code>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <strong>Diagnóstico Cuenta:</strong><br>
+                                <code>http://localhost/mikummy1_1/test_delete_account.php</code>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Test Videollamadas:</strong><br>
+                                <code>http://localhost/mikummy1_1/test_videocall_functionality.php</code>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <strong>Crear Tablas:</strong><br>
+                                <code>http://localhost/mikummy1_1/create_missing_tables.php</code>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Corregir Membresías:</strong><br>
+                                <code>http://localhost/mikummy1_1/fix_membership_tables.php</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Documentación -->
+        <div class="row mt-4 mb-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-book"></i> Documentación</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Para más información sobre la solución de eliminación de cuenta, consulta:</p>
+                        <a href="SOLUCION_ELIMINACION_CUENTA.md" class="btn btn-outline-primary">
+                            <i class="fas fa-file-alt"></i> Documentación Completa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function openXAMPP() {
+            alert('Abre XAMPP Control Panel desde /Applications/XAMPP/manager-osx.app');
+        }
+
+        // Verificar estado de servicios
+        async function checkServices() {
+            try {
+                const response = await fetch('http://localhost/mikummy1_1/');
+                const statusBadge = document.querySelector('.status-badge');
+                if (response.ok) {
+                    statusBadge.className = 'status-badge status-online';
+                    statusBadge.innerHTML = '<i class="fas fa-circle"></i> Online';
+                } else {
+                    statusBadge.className = 'status-badge status-offline';
+                    statusBadge.innerHTML = '<i class="fas fa-circle"></i> Offline';
+                }
+            } catch (error) {
+                const statusBadge = document.querySelector('.status-badge');
+                statusBadge.className = 'status-badge status-offline';
+                statusBadge.innerHTML = '<i class="fas fa-circle"></i> Offline';
+            }
+        }
+
+        // Verificar estado cada 30 segundos
+        setInterval(checkServices, 30000);
+        checkServices();
+    </script>
+</body>
+</html>

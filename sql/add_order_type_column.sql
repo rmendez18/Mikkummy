@@ -1,0 +1,7 @@
+-- Agregar campo order_type a la tabla orders si no existe
+ALTER TABLE orders 
+ADD COLUMN order_type ENUM('cart', 'direct') DEFAULT 'cart' 
+AFTER shipping_address;
+
+-- Actualizar registros existentes para que sean de tipo 'cart'
+UPDATE orders SET order_type = 'cart' WHERE order_type IS NULL; 
